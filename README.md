@@ -8,7 +8,7 @@ Tested on  ESP32 S3, no need for SDcard.
 replace these variables by the corresponding ones:
 
 
-**for main.cpp**
+**For main.cpp**
 
 
 -in the payload (PHASE2) replace  172.16.0.4 with private IP of listener device
@@ -18,7 +18,7 @@ replace these variables by the corresponding ones:
 
 
 
-**forplatformio.ini**
+**For platformio.ini**
 
 
 -replace **upload_port = /dev/ttyACM0** by your actual port **upload_port = /dec/"your port name"**
