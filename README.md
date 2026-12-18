@@ -14,7 +14,7 @@ replace these variables by the corresponding ones:
 -in the payload (PHASE2) replace  172.16.0.4 with private IP of listener device
 
 
--in the header of main replace **Keyboard.begin (KeyboardLayout_fr_FR);**  by  **Keyboard.begin();** for USA QWERTY computer.
+-in the header replace **Keyboard.begin (KeyboardLayout_fr_FR);**  by  **Keyboard.begin();** for USA QWERTY computer.
 
 
 
