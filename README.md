@@ -5,9 +5,13 @@ Tested on  ESP32 S3, no need for SDcard.
 
 
 # Usage
-in the payload (PHASE2) replace  172.16.0.4 with private IP of listener device
-and replace   **Keyboard.begin (KeyboardLayout_fr_FR);**  by  **Keyboard.begin();** for USA QWERTY computer.
-and replace **upload_port = /dev/ttyACM0** by your actual port **/dec/"your port name"**
+replace these variables by the corresponding ones:
+**for main.cpp**
+-in the payload (PHASE2) replace  172.16.0.4 with private IP of listener device
+-in the header of main replace **Keyboard.begin (KeyboardLayout_fr_FR);**  by  **Keyboard.begin();** for USA QWERTY computer.
+
+**forplatformio.ini**
+-replace **upload_port = /dev/ttyACM0** by your actual port **upload_port = /dec/"your port name"**
 
 Then Simply clean and flash the corresponding files to your ESP32 via the Arduino IDE.
 
