@@ -10,7 +10,9 @@ and replace   **Keyboard.begin (KeyboardLayout_fr_FR);**  by  **Keyboard.begin()
 and replace **upload_port = /dev/ttyACM0** by your actual port **/dec/"your port name**
 
 Then Simply flash the corresponding files to your ESP32 via the Arduino IDE.
-        **pio run -t upload**
+
+  
+**pio run -t upload**
 
 
 ## ⚠️ Legal Disclaimer
