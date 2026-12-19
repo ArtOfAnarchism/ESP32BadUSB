@@ -1,5 +1,5 @@
 # ESP32BadUSB
-Badusb script that turns off real time protection and triggers a revers shell locally, in both AZERTY and QWERTY setups.
+Badusb script that turns off real time protection and triggers a revers shell locally, in both legacy AZERTY and QWERTY setups.
 
 Tested on  ESP32 S3, no need for SDcard.
 
