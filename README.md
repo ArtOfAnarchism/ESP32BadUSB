@@ -84,28 +84,10 @@ Replace `/dev/ttyACM0` with the port shown by `pio device list`.
 ### 7. Cleanup on target
 
 Run these one at a time in PowerShell:
-
-```powershell
+``
 Stop-Process -Name shell2 -Force -ErrorAction SilentlyContinue
-```
-
-```powershell
-Stop-Process -Name shell -Force -ErrorAction SilentlyContinue
-```
-
-```powershell
 Remove-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -Name 'Update' -ErrorAction SilentlyContinue
-```
-
-```powershell
 Remove-Item "$env:APPDATA\Microsoft\shell2.exe" -Force -ErrorAction SilentlyContinue
-```
-
-```powershell
-Remove-Item "$env:APPDATA\Microsoft\shell.exe" -Force -ErrorAction SilentlyContinue
-```
-
-```powershell
 certutil -urlcache * delete
 ```
 
