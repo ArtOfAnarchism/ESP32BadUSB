@@ -1,6 +1,5 @@
 
 
-```markdown
 # ESP32BadUSB
 
 ## What it is
@@ -130,4 +129,3 @@ By using this software, you agree that:
 - The author(s) of this repository **assume no liability** and are **not responsible** for any misuse or damage caused by this tool.
 
 **Use responsibly. You are solely responsible for your actions.**
-```
