@@ -109,13 +109,6 @@ Remove-Item "$env:APPDATA\Microsoft\shell.exe" -Force -ErrorAction SilentlyConti
 certutil -urlcache * delete
 ```
 
-### 8. Build artifacts
-
-After a successful build, the firmware files are located in:
-
-```text
-.pio/build/<environment>/firmware.bin
-```
 
 ## Legal Disclaimer
 
