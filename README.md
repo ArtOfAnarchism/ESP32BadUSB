@@ -1,6 +1,3 @@
-Here is the **complete, single-text README**—no broken code blocks, no split sections. Type or copy this whole block at once into `README.md`:
-
-```markdown
 # ESP32BadUSB
 
 ## What it is
@@ -29,5 +26,4 @@ ESP32 S3 BadUSB payload for physical penetration testing on Windows 10/11. No SD
    `certutil -urlcache * delete`
 
 ## Legal Disclaimer
-For authorized testing and educational use only. Only run on devices you own or have explicit written permission to test. Unauthorized use is illegal under CFAA, CMA, and equivalent laws. The author assumes no liability for misuse or damage.
-```
+For authorized testing and educational use only. Only run on devices you own or have explicit written permission to test. Unauthorized use is illegal under CFAA, CMA, and equivalent laws. The author assumes no liability for misuse or damage
