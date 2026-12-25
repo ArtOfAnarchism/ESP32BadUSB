@@ -32,6 +32,21 @@ ESP32 S3 BadUSB payload for physical penetration testing on Windows 10/11. No SD
    `Remove-Item "$env:APPDATA\Microsoft\shell2.exe","$env:APPDATA\Microsoft\shell.exe" -Force -ErrorAction SilentlyContinue`
    `certutil -urlcache * delete`
 
+ **Note:** French AZERTY Standard (AFNOR NF Z71-300) is not fully working at the moment—the `esp32s3_fr_standard` environment currently maps to legacy AZERTY and may produce incorrect digits/punctuation on true AFNOR-configured machines.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ## Legal Disclaimer
 
 For authorized testing and educational use only. Only run on devices you own or have explicit written permission to test. Unauthorized use is illegal under CFAA, CMA, and equivalent laws. The author assumes no liability for misuse or damage.
